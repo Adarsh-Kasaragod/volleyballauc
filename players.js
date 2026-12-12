@@ -61,7 +61,7 @@ window.PLAYERS = [
   { name: "Mahanth", pos: "Hitter", base: 80, img: "img/mahanth.jpg" },
   { name: "Rithesh", pos: "Hitter", base: 50, img: "img/rithesh.jpeg" },
   { name: "Roshan", pos: "Hitter", base: 40, img: "img/roshan.jpg" },
-  { name: "Manoj", pos: "Hitter", base: 40, img: "img/manoj.jpeg" },
+  { name: "Manoj", pos: "Hitter", base: 50, img: "img/manoj.jpeg" },
   { name: "Ganesh", pos: "Libero", base: 80, img: "img/ganesh.jpg" },
   { name: "Sharath", pos: "Libero", base: 80, img: "img/sharath.jpg" },
   { name: "Jayaram", pos: "Libero", base: 40, img: "img/jayaram.jpeg" },
@@ -69,5 +69,5 @@ window.PLAYERS = [
   { name: "Uttej", pos: "Libero", base: 80, img: "img/uttej.jpg" },
   { name: "Sudarshan", pos: "Libero", base: 40, img: "img/sudarshan-suba.jpg" },
   { name: "Shravan", pos: "Libero", base: 30, img: "img/shravan.jpg" },
-  { name: "Adhithya", pos: "Libero", base: 40, img: "img/adhithya.jpg" }
+  { name: "Adhithya", pos: "Libero", base: 50, img: "img/adhithya.jpg" }
 ];
