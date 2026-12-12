@@ -1,0 +1,37 @@
+1. Put photos in the img folder (vishanth.jpg, harish-v-r.jpg, sudarshan-suba.jpg (lowercase name, spaces become dashes)).
+2. Open players.js and change names, positions, base points, teams, budget (100), minPerTeam (7) and maxPerTeam (7).
+3. Open index.html in Chrome. This is the control screen (Sold, Unsold, Undo, arrows).
+4. Press the P key on the control screen (or open projector.html in a new window), drag that window to the projector, press F11.
+Both windows must be in the same browser on the same laptop.
+Keyboard: left and right arrow keys = back and next.
+To host it online, drag this whole folder to Netlify.
+Do not clear browser data during the auction: results are saved in the browser.
+
+First page (intro with rules) and last page (final team list):
+- Edit the title lines, rules, team names and OWNER NAMES in players.js.
+- Use the arrows (or keyboard keys) to move between pages. The projector follows.
+- Keyboard shortcuts: P = open projector window, I = intro page, A = auction, F = final list.
+- Back from the first player goes to the intro page. Next after the last player (or the Final list button) shows the final page.
+
+STAR PLAYERS (decided before the auction):
+- In players.js, the 4 star players have: star: true, team: ""
+- When the owners decide, write the team name or the owner name, for example:
+    team: "Team 1"        or        team: "Nagesh Basavanagudi"
+- That player joins the team free (no points deducted) and is NOT auctioned. He shows with a star in the team list.
+- While team is "" the star player is simply skipped in the auction.
+- Save players.js and refresh index.html. Teams count the star player in their 7 players.
+
+SETTERS (assigned before the auction, like the star players):
+- Harish V R, Dayananda, Mahesh and Prakash have: pre: true, team: ""
+- Tonight, write the team name or owner name in team: "..." for each one, save players.js, refresh index.html.
+- They join the team free and are not auctioned. To charge points, add price: 30 on that player's line.
+
+BASE PRICE FOR EACH PLAYER:
+- Change base: 10 on each player's line in players.js to that player's own base price.
+- Use multiples of 10 so the bids (steps of 10) line up. Second-round base stays 5 (unsoldBase in players.js).
+
+ASSIGN PLAYERS PAGE (no code changes needed):
+- On the control screen, tap "Assign players" at the bottom.
+- For each owner choose the Star player and the Setter from the drop-downs, then tap Done.
+- They join the team free and are skipped in the auction. Choices are saved in the browser and kept when you tap Reset auction.
+- Team names are now the owner names (change them in players.js if you want something else).
