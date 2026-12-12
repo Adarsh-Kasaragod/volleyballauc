@@ -59,7 +59,7 @@ window.PLAYERS = [
   { name: "Harshith", pos: "Hitter", base: 50, img: "img/harshith.jpg" },
   { name: "Karthik", pos: "Hitter", base: 60, img: "img/karthik.jpg" },
   { name: "Mahanth", pos: "Hitter", base: 80, img: "img/mahanth.jpg" },
-  { name: "Rithesh", pos: "Hitter", base: 50, img: "img/rithesh.jpg" },
+  { name: "Rithesh", pos: "Hitter", base: 50, img: "img/rithesh.jpeg" },
   { name: "Roshan", pos: "Hitter", base: 40, img: "img/roshan.jpg" },
   { name: "Manoj", pos: "Hitter", base: 40, img: "img/manoj.jpeg" },
   { name: "Ganesh", pos: "Libero", base: 80, img: "img/ganesh.jpg" },
