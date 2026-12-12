@@ -6,8 +6,7 @@ window.CONFIG = {
   groupPhoto: "img/group.jpg",   // photo on the first page (delete this line to hide it)
   budget: 1000,         // points each team starts with
   bidStep: 10,          // bids must go up in steps of this many points
-  unsoldBase: 5,        // second round (unsold players come back): base price
-  unsoldStep: 5,        // second round: bids go up in steps of this
+  unsoldStep: 5,        // second round (unsold players come back): bids go up in steps of this
   minPerTeam: 7,        // every team must reach at least this many players
   maxPerTeam: 7,        // no team can buy more than this
   // Auction sets, in order. Players are shown with their set name (the list order in PLAYERS is the auction order).
@@ -31,7 +30,7 @@ window.CONFIG = {
     "Each team must have exactly 7 players.",
     "Each team gets one star player and one setter before the auction.",
     "A team can’t bid more than its remaining points, and must keep enough to complete its squad.",
-    "Unsold players come back in a second round: base price 5, bids go up in steps of 5.",
+    "Unsold players come back in a second round at half their base price (rounded), with bids in steps of 5.",
     "The highest bid wins the player.",
     "The auctioneer’s decision is final."
   ]
@@ -62,10 +61,10 @@ window.PLAYERS = [
   { name: "Mahanth", pos: "Hitter", base: 80, img: "img/mahanth.jpg" },
   { name: "Rithesh", pos: "Hitter", base: 50, img: "img/rithesh.jpg" },
   { name: "Roshan", pos: "Hitter", base: 40, img: "img/roshan.jpg" },
-  { name: "Manoj", pos: "Hitter", base: 40, img: "img/manoj.jpg" },
+  { name: "Manoj", pos: "Hitter", base: 40, img: "img/manoj.jpeg" },
   { name: "Ganesh", pos: "Libero", base: 80, img: "img/ganesh.jpg" },
   { name: "Sharath", pos: "Libero", base: 80, img: "img/sharath.jpg" },
-  { name: "Jayaram", pos: "Libero", base: 40, img: "img/jayaram.jpg" },
+  { name: "Jayaram", pos: "Libero", base: 40, img: "img/jayaram.jpeg" },
   { name: "Adarsh", pos: "Libero", base: 80, img: "img/adarsh.jpg" },
   { name: "Uttej", pos: "Libero", base: 80, img: "img/uttej.jpg" },
   { name: "Sudarshan", pos: "Libero", base: 40, img: "img/sudarshan-suba.jpg" },

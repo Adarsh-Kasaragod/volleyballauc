@@ -12,7 +12,7 @@ button,input{font:inherit}
 .btn.pri{background:var(--gold);color:var(--bg);font-weight:600}
 .ring{aspect-ratio:1;border:2px dashed var(--gold);border-radius:50%;padding:5px;display:flex}
 .ph{flex:1;border:3px solid var(--gold);border-radius:50%;position:relative;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:2em;color:var(--gold)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .badge{background:var(--pink);border-radius:4px;padding:4px 10px;font-weight:600;display:inline-block}
 .gold{color:var(--gold)}.mut{color:var(--mut)}
 #app{max-width:560px;margin:0 auto;padding:12px}
@@ -110,14 +110,14 @@ body.proj .setpill{font-size:3.6vmin;padding:.6vmin 2.4vmin;border-radius:1vmin}
 select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--gold);background:var(--bg);color:#fff;font:inherit;margin:4px 0 10px}
 </style></head><body>
 <div id="app"></div><div id="toast"></div>
-<script src="players.js"></script>
+<script src="players.js?v=20261212b"></script>
 <script>
 const C=window.CONFIG,P=window.PLAYERS,MINP=C.minPerTeam||C.perTeam,MAXP=C.maxPerTeam||C.perTeam,K='auction_state_v1',PROJ=location.hash==='#projector';
 let S=load(),sel=null,price=null,armed=false,tmr,showAssign=false;
 if(PROJ)document.body.classList.add('proj');
 function isPre(p){return !!(p.star||p.pre)}
 function applyStars(st){const as=st.assign||{};P.forEach((p,i)=>{let t=-1;if(Object.prototype.hasOwnProperty.call(as,i))t=as[i]===''?-1:+as[i];else if(p.team)t=C.teams.findIndex(x=>x.name===p.team||x.owner===p.team);if(t>=0){st.sold[i]={t,price:+p.price||0,pre:true,star:!!p.star};delete st.unsold[i]}else if(st.sold[i]&&st.sold[i].pre)delete st.sold[i]});return st}
-function bs(i){return S.r2&&S.r2[i]?(C.unsoldBase||P[i].base):P[i].base}
+function bs(i){return S.r2&&S.r2[i]?Math.max(stp(i),Math.round(P[i].base/2)):P[i].base}
 function stp(i){return S.r2&&S.r2[i]?(C.unsoldStep||C.bidStep||1):(C.bidStep||1)}
 function setLabel(i){if(S.r2&&S.r2[i])return 'Unsold round';const k=(C.sets||[]).findIndex(s=>s.pos===P[i].pos);return k<0?P[i].pos:'Set '+(k+1)+' · '+C.sets[k].name}
 function posCount(t,pos,ex){let c=0;for(const i in S.sold){if(+i!==ex&&S.sold[i].t===t&&P[i].pos===pos)c++}return c}
