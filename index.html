@@ -16,11 +16,11 @@ button,input{font:inherit}
 .badge{background:var(--pink);border-radius:4px;padding:4px 10px;font-weight:600;display:inline-block}
 .gold{color:var(--gold)}.mut{color:var(--mut)}
 #app{max-width:1600px;margin:0 auto;padding:12px}
-@media(min-width:900px){body:not(.proj) #app{max-width:none;padding:16px 24px}}
+@media(min-width:900px){body:not(.proj) #app{max-width:1200px;margin:0 auto;padding:16px 24px}}
 /* desktop: bidding block stays on one screen, squads scroll below */
 @media(min-width:900px) and (min-height:700px){
   body:not(.proj){height:100vh;display:flex;flex-direction:column;overflow:hidden}
-  body:not(.proj) #app{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none}
+  body:not(.proj) #app{flex:1;min-height:0;display:flex;flex-direction:column;max-width:1200px;margin:0 auto;width:100%}
   body:not(.proj) #app #top{flex:none}
   body:not(.proj) #app #squads{flex:1;min-height:0;overflow-y:auto;margin-top:12px;padding-right:6px}
   body:not(.proj) #app #foot{flex:none}
