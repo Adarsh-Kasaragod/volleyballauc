@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPL Season 1 — Points Table</title>
+<style>
+  :root{
+    --bg:#07122f; --bg2:#0d1d4a; --card:#101f52; --line:#28407d;
+    --gold:#f2c14e; --gold2:#ffd86f; --text:#f5f7ff; --mut:#b9c6ea;
+    --red:#d13a43; --blue:#3b8fe0; --green:#2aa67a; --pink:#d75a86;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:24px 16px 60px; color:var(--text);
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;
+    background:radial-gradient(1100px 520px at 50% -8%, #2f67ef 0%, var(--bg2) 42%, var(--bg) 100%);
+    min-height:100vh;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  .eyebrow{text-align:center;font-size:12px;letter-spacing:.28em;color:#ffdc8c;text-transform:uppercase}
+  h1{
+    text-align:center;margin:8px 0 4px;font-family:Impact,"Arial Black",sans-serif;
+    font-size:clamp(34px,6vw,56px);font-weight:400;color:var(--gold);
+    text-shadow:3px 3px 0 #e24a86, 5px 6px 0 #071446;letter-spacing:.5px;
+  }
+  .sub{text-align:center;color:var(--mut);margin:0 0 22px;font-size:14px}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.16));
+    border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:20px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35); margin-bottom:22px;
+  }
+  h2{margin:0 0 14px;font-size:18px;color:#fff;display:flex;align-items:center;gap:10px}
+  h2 .tag{font-size:11px;letter-spacing:.18em;color:var(--gold2);font-weight:700;text-transform:uppercase}
+  .matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .match{
+    background:rgba(7,14,40,.55); border:1px solid rgba(255,255,255,.10); border-radius:14px;
+    padding:14px 14px 12px;
+  }
+  .match.live{border-color:rgba(242,193,78,.45); box-shadow:0 0 0 1px rgba(242,193,78,.15) inset}
+  .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+  .mhead .mres{font-weight:700;color:var(--gold2);letter-spacing:.02em;text-transform:none;font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 74px;gap:10px;align-items:center;margin:8px 0}
+  .tname{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;min-width:0}
+  .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+  .tname span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tname.winner span{color:var(--gold2)}
+  .tname.winner::after{content:"WIN";margin-left:auto;font-size:9px;letter-spacing:.1em;background:rgba(242,193,78,.18);color:var(--gold2);padding:3px 7px;border-radius:999px;border:1px solid rgba(242,193,78,.35)}
+  input[type=number]{
+    width:100%; padding:10px 8px; border-radius:10px; border:1px solid #3a5599;
+    background:#08163d; color:#fff; font-size:20px; font-weight:800; text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  input[type=number]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.15)}
+  input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer;font-size:13px;
+  }
+  .btn:hover{background:rgba(255,255,255,.14)}
+  .btn.gold{background:var(--gold);color:#241a00;border-color:var(--gold)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:680px}
+  th,td{padding:12px 10px;text-align:center;font-size:14px}
+  th{
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d7e3ff;
+    background:#162a66;border-bottom:1px solid #3a5599;position:sticky;top:0;
+  }
+  th:first-child,td:first-child{text-align:center;width:52px}
+  th:nth-child(2),td:nth-child(2){text-align:left}
+  tbody tr{background:rgba(8,18,48,.45)}
+  tbody tr:nth-child(even){background:rgba(18,34,82,.35)}
+  td{border-bottom:1px solid rgba(255,255,255,.06)}
+  tbody tr.qualify td{background:rgba(42,166,122,.10)}
+  tbody tr.qualify td:first-child{box-shadow:inset 4px 0 0 #2fd39a}
+  .rank{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-weight:800;background:rgba(255,255,255,.08)}
+  .rank.q{background:rgba(47,211,154,.18);color:#7ef0c6;border:1px solid rgba(47,211,154,.35)}
+  .teamcell{display:flex;align-items:center;gap:10px;font-weight:700}
+  .teamcell .dot{width:12px;height:12px}
+  .pts{font-weight:900;color:var(--gold2);font-size:16px}
+  .pos{color:#7ef0c6;font-weight:700}
+  .neg{color:#ff9aa3;font-weight:700}
+  .note{margin-top:12px;color:#9fb0da;font-size:12px;line-height:1.7}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .swatch{width:14px;height:14px;border-radius:4px;background:rgba(47,211,154,.18);border:1px solid rgba(47,211,154,.35)}
+  .footer{text-align:center;color:#8fa2cf;font-size:12px;margin-top:24px}
+  @media (max-width:640px){
+    .card{padding:14px}
+    th,td{padding:10px 8px;font-size:13px}
+    .tname{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Vittla Premier League · VFC</div>
+  <h1>VPL SEASON 1</h1>
+  <p class="sub">Points Table · Round Robin · 1 set per match (25 points, win by 2) · Top 2 go to Final</p>
+
+  <div class="card">
+    <h2>Match Scores <span class="tag">enter scores</span></h2>
+    <div class="matches" id="matches"></div>
+    <div class="actions">
+      <button class="btn gold" id="resetBtn" type="button">Reset all scores</button>
+      <button class="btn" id="demoBtn" type="button">Fill example</button>
+    </div>
+    <div class="note">Tip: enter the final set score for each team (e.g. 25–18). If deuce happens, enter the actual score (e.g. 26–24 / 28–26). The table updates automatically.</div>
+  </div>
+
+  <div class="card">
+    <h2>Standings <span class="tag">auto calculated</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th>P</th>
+            <th>W</th>
+            <th>L</th>
+            <th>PF</th>
+            <th>PA</th>
+            <th>PD</th>
+            <th>Pts</th>
+            <th>NRR</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="legend"><span><span class="swatch"></span>Top 2 qualify for the Final</span></div>
+    <div class="note">
+      <b>Points:</b> Win = 2, Loss = 0. &nbsp; <b>PF/PA:</b> Points For / Against. &nbsp; <b>PD:</b> Point Difference (PF − PA).
+      &nbsp; <b>NRR:</b> Net Run Rate = (PF / Matches Played) − (PA / Matches Played). Higher is better.
+      <br>Sorting: Points → NRR → Point Difference → Points For.
+    </div>
+  </div>
+
+  <div class="footer">VPL Season 1 · Vittla Premier League · Official Points Table</div>
+</div>
+
+<script>
+const TEAMS = [
+  { id:'rahul',  name:'Rahul Shenoy',        color:'#d13a43' },
+  { id:'nagesh', name:'Nagesh Basavanagudi', color:'#3b8fe0' },
+  { id:'nagaraj',name:'Nagaraj',             color:'#2aa67a' },
+  { id:'naveen', name:'Naveen Kumar',        color:'#d75a86' }
+];
+
+const MATCHES = [
+  { id:'m1', a:'rahul',   b:'nagesh'  },
+  { id:'m2', a:'rahul',   b:'nagaraj' },
+  { id:'m3', a:'rahul',   b:'naveen'  },
+  { id:'m4', a:'nagesh',  b:'nagaraj' },
+  { id:'m5', a:'nagesh',  b:'naveen'  },
+  { id:'m6', a:'nagaraj', b:'naveen'  }
+];
+
+const KEY = 'vpl-season1-points-table-v1';
+const team = id => TEAMS.find(t => t.id === id);
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function save(state) { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function getScore(state, matchId, side) {
+  const v = state?.[matchId]?.[side];
+  if (v === '' || v === null || v === undefined) return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function calc(state) {
+  const stats = {};
+  TEAMS.forEach(t => {
+    stats[t.id] = { id:t.id, name:t.name, color:t.color, p:0, w:0, l:0, pf:0, pa:0, pd:0, pts:0, nrr:0, ratio:0 };
+  });
+
+  MATCHES.forEach(m => {
+    const sa = getScore(state, m.id, 'a');
+    const sb = getScore(state, m.id, 'b');
+    if (sa === null || sb === null) return;
+    if (sa === sb) return; // no ties in volleyball
+    const A = stats[m.a], B = stats[m.b];
+    A.p++; B.p++;
+    A.pf += sa; A.pa += sb;
+    B.pf += sb; B.pa += sa;
+    if (sa > sb) { A.w++; B.l++; A.pts += 2; }
+    else { B.w++; A.l++; B.pts += 2; }
+  });
+
+  Object.values(stats).forEach(s => {
+    s.pd = s.pf - s.pa;
+    s.nrr = s.p ? (s.pf / s.p) - (s.pa / s.p) : 0;
+    s.ratio = s.pa > 0 ? (s.pf / s.pa) : (s.pf > 0 ? Infinity : 0);
+  });
+
+  return Object.values(stats).sort((x, y) =>
+    y.pts - x.pts || y.nrr - x.nrr || y.pd - x.pd || y.pf - x.pf || x.name.localeCompare(y.name)
+  );
+}
+
+function fmtNRR(n) {
+  const sign = n > 0 ? '+' : '';
+  return sign + n.toFixed(3);
+}
+
+function renderMatches() {
+  const state = load();
+  const root = document.getElementById('matches');
+  root.innerHTML = MATCHES.map((m, i) => {
+    const A = team(m.a), B = team(m.b);
+    const sa = state?.[m.id]?.a ?? '';
+    const sb = state?.[m.id]?.b ?? '';
+    const na = sa === '' ? null : Number(sa);
+    const nb = sb === '' ? null : Number(sb);
+    const played = na !== null && nb !== null && !Number.isNaN(na) && !Number.isNaN(nb) && na !== nb;
+    const aWin = played && na > nb;
+    const bWin = played && nb > na;
+    const res = played ? ${aWin ? A.name : B.name} won – : 'Not played';
+    return 
+      <div class="match ">
+        <div class="mhead"><span>Match </span><span class="mres"></span></div>
+        <div class="row">
+          <div class="tname "><span class="dot" style="background:"></span><span></span></div>
+          <input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-match="" data-side="a" value="">
+        </div>
+        <div class="row">
+          <div class="tname "><span class="dot" style="background:"></span><span></span></div>
+          <input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-match="" data-side="b" value="">
+        </div>
+      </div>;
+  }).join('');
+
+  root.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', onScoreChange);
+  });
+}
+
+function onScoreChange(e) {
+  const inp = e.target;
+  const match = inp.dataset.match;
+  const side = inp.dataset.side;
+  const state = load();
+  state[match] = state[match] || {a:'', b:''};
+  state[match][side] = inp.value === '' ? '' : inp.value;
+  save(state);
+  renderTable();
+  // update match card status/winner without losing focus
+  const card = inp.closest('.match');
+  const inputs = card.querySelectorAll('input');
+  const sa = inputs[0].value === '' ? null : Number(inputs[0].value);
+  const sb = inputs[1].value === '' ? null : Number(inputs[1].value);
+  const played = sa !== null && sb !== null && !Number.isNaN(sa) && !Number.isNaN(sb) && sa !== sb;
+  card.classList.toggle('live', played);
+  const m = MATCHES.find(x => x.id === match);
+  const A = team(m.a), B = team(m.b);
+  const res = played ? ${(sa>sb?A.name:B.name)} won – : 'Not played';
+  card.querySelector('.mres').textContent = res;
+  const names = card.querySelectorAll('.tname');
+  names[0].classList.toggle('winner', played && sa > sb);
+  names[1].classList.toggle('winner', played && sb > sa);
+}
+
+function renderTable() {
+  const rows = calc(load());
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = rows.map((r, i) => {
+    const q = i < 2;
+    const pdClass = r.pd > 0 ? 'pos' : (r.pd < 0 ? 'neg' : '');
+    const pdTxt = (r.pd > 0 ? '+' : '') + r.pd;
+    return 
+      <tr class="">
+        <td><span class="rank "></span></td>
+        <td><div class="teamcell"><span class="dot" style="background:"></span><span></span></div></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td class=""></td>
+        <td class="pts"></td>
+        <td class=""></td>
+      </tr>;
+  }).join('');
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('Clear all match scores?')) return;
+  localStorage.removeItem(KEY);
+  renderMatches();
+  renderTable();
+});
+
+document.getElementById('demoBtn').addEventListener('click', () => {
+  const demo = {
+    m1:{a:'25',b:'18'}, m2:{a:'25',b:'22'}, m3:{a:'23',b:'25'},
+    m4:{a:'25',b:'20'}, m5:{a:'21',b:'25'}, m6:{a:'26',b:'24'}
+  };
+  save(demo);
+  renderMatches();
+  renderTable();
+});
+
+renderMatches();
+renderTable();
+</script>
+</body>
+</html>
