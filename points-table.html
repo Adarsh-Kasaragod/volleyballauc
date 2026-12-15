@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPL Season 1 — Points Table</title>
+<title>VPL Season 1 ? Points Table</title>
 <style>
   :root{
     --bg:#07122f; --bg2:#0d1d4a; --card:#101f52; --line:#28407d;
@@ -96,9 +96,9 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Vittla Premier League · VFC</div>
+  <div class="eyebrow">Vittla Premier League ? VFC</div>
   <h1>VPL SEASON 1</h1>
-  <p class="sub">Points Table · Round Robin · 1 set per match (25 points, win by 2) · Top 2 go to Final</p>
+  <p class="sub">Points Table ? Round Robin ? 1 set per match (25 points, win by 2) ? Top 2 go to Final</p>
 
   <div class="card">
     <h2>Match Scores <span class="tag">enter scores</span></h2>
@@ -107,7 +107,7 @@
       <button class="btn gold" id="resetBtn" type="button">Reset all scores</button>
       <button class="btn" id="demoBtn" type="button">Fill example</button>
     </div>
-    <div class="note">Tip: enter the final set score for each team (e.g. 25–18). If deuce happens, enter the actual score (e.g. 26–24 / 28–26). The table updates automatically.</div>
+    <div class="note">Tip: enter the final set score for each team (e.g. 25?18). If deuce happens, enter the actual score (e.g. 26?24 / 28?26). The table updates automatically.</div>
   </div>
 
   <div class="card">
@@ -133,13 +133,13 @@
     </div>
     <div class="legend"><span><span class="swatch"></span>Top 2 qualify for the Final</span></div>
     <div class="note">
-      <b>Points:</b> Win = 2, Loss = 0. &nbsp; <b>PF/PA:</b> Points For / Against. &nbsp; <b>PD:</b> Point Difference (PF − PA).
-      &nbsp; <b>NRR:</b> Net Run Rate = (PF / Matches Played) − (PA / Matches Played). Higher is better.
-      <br>Sorting: Points → NRR → Point Difference → Points For.
+      <b>Points:</b> Win = 2, Loss = 0. &nbsp; <b>PF/PA:</b> Points For / Against. &nbsp; <b>PD:</b> Point Difference (PF ? PA).
+      &nbsp; <b>NRR:</b> Net Run Rate = (PF / Matches Played) ? (PA / Matches Played). Higher is better.
+      <br>Sorting: Points ? NRR ? Point Difference ? Points For.
     </div>
   </div>
 
-  <div class="footer">VPL Season 1 · Vittla Premier League · Official Points Table</div>
+  <div class="footer">VPL Season 1 ? Vittla Premier League ? Official Points Table</div>
 </div>
 
 <script>
@@ -177,7 +177,7 @@ function getScore(state, matchId, side) {
 function calc(state) {
   const stats = {};
   TEAMS.forEach(t => {
-    stats[t.id] = { id:t.id, name:t.name, color:t.color, p:0, w:0, l:0, pf:0, pa:0, pd:0, pts:0, nrr:0, ratio:0 };
+    stats[t.id] = { id:t.id, name:t.name, color:t.color, p:0, w:0, l:0, pf:0, pa:0, pd:0, pts:0, nrr:0 };
   });
 
   MATCHES.forEach(m => {
@@ -196,7 +196,6 @@ function calc(state) {
   Object.values(stats).forEach(s => {
     s.pd = s.pf - s.pa;
     s.nrr = s.p ? (s.pf / s.p) - (s.pa / s.p) : 0;
-    s.ratio = s.pa > 0 ? (s.pf / s.pa) : (s.pf > 0 ? Infinity : 0);
   });
 
   return Object.values(stats).sort((x, y) =>
@@ -221,19 +220,19 @@ function renderMatches() {
     const played = na !== null && nb !== null && !Number.isNaN(na) && !Number.isNaN(nb) && na !== nb;
     const aWin = played && na > nb;
     const bWin = played && nb > na;
-    const res = played ? ${aWin ? A.name : B.name} won – : 'Not played';
-    return 
-      <div class="match ">
-        <div class="mhead"><span>Match </span><span class="mres"></span></div>
+    const res = played ? `${aWin ? A.name : B.name} won ${Math.max(na,nb)}?${Math.min(na,nb)}` : 'Not played';
+    return `
+      <div class="match ${played ? 'live' : ''}">
+        <div class="mhead"><span>Match ${i+1}</span><span class="mres">${esc(res)}</span></div>
         <div class="row">
-          <div class="tname "><span class="dot" style="background:"></span><span></span></div>
-          <input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-match="" data-side="a" value="">
+          <div class="tname ${aWin ? 'winner' : ''}"><span class="dot" style="background:${A.color}"></span><span>${esc(A.name)}</span></div>
+          <input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-match="${m.id}" data-side="a" value="${sa}">
         </div>
         <div class="row">
-          <div class="tname "><span class="dot" style="background:"></span><span></span></div>
-          <input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-match="" data-side="b" value="">
+          <div class="tname ${bWin ? 'winner' : ''}"><span class="dot" style="background:${B.color}"></span><span>${esc(B.name)}</span></div>
+          <input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-match="${m.id}" data-side="b" value="${sb}">
         </div>
-      </div>;
+      </div>`;
   }).join('');
 
   root.querySelectorAll('input').forEach(inp => {
@@ -250,7 +249,6 @@ function onScoreChange(e) {
   state[match][side] = inp.value === '' ? '' : inp.value;
   save(state);
   renderTable();
-  // update match card status/winner without losing focus
   const card = inp.closest('.match');
   const inputs = card.querySelectorAll('input');
   const sa = inputs[0].value === '' ? null : Number(inputs[0].value);
@@ -259,7 +257,7 @@ function onScoreChange(e) {
   card.classList.toggle('live', played);
   const m = MATCHES.find(x => x.id === match);
   const A = team(m.a), B = team(m.b);
-  const res = played ? ${(sa>sb?A.name:B.name)} won – : 'Not played';
+  const res = played ? `${(sa>sb?A.name:B.name)} won ${Math.max(sa,sb)}?${Math.min(sa,sb)}` : 'Not played';
   card.querySelector('.mres').textContent = res;
   const names = card.querySelectorAll('.tname');
   names[0].classList.toggle('winner', played && sa > sb);
@@ -273,19 +271,19 @@ function renderTable() {
     const q = i < 2;
     const pdClass = r.pd > 0 ? 'pos' : (r.pd < 0 ? 'neg' : '');
     const pdTxt = (r.pd > 0 ? '+' : '') + r.pd;
-    return 
-      <tr class="">
-        <td><span class="rank "></span></td>
-        <td><div class="teamcell"><span class="dot" style="background:"></span><span></span></div></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td class=""></td>
-        <td class="pts"></td>
-        <td class=""></td>
-      </tr>;
+    return `
+      <tr class="${q ? 'qualify' : ''}">
+        <td><span class="rank ${q ? 'q' : ''}">${i+1}</span></td>
+        <td><div class="teamcell"><span class="dot" style="background:${r.color}"></span><span>${esc(r.name)}</span></div></td>
+        <td>${r.p}</td>
+        <td>${r.w}</td>
+        <td>${r.l}</td>
+        <td>${r.pf}</td>
+        <td>${r.pa}</td>
+        <td class="${pdClass}">${pdTxt}</td>
+        <td class="pts">${r.pts}</td>
+        <td class="${r.nrr>0?'pos':(r.nrr<0?'neg':'')}">${fmtNRR(r.nrr)}</td>
+      </tr>`;
   }).join('');
 }
 
