@@ -119,6 +119,8 @@ body.proj .price small{font-size:4vmin}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .btn.arrl{border-color:transparent;background:transparent;color:#fff;opacity:.28;font-size:24px;padding:10px 8px;transition:opacity .2s}
 .btn.arrl:hover,.btn.arrl:active{opacity:.55}
+.credit{position:absolute;left:4vw;bottom:3vh;font-family:Anton,Impact,system-ui,sans-serif;font-size:2.6vmin;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(16,50,160,.6);border:.3vmin solid var(--gold);border-radius:.8vmin;padding:.7vmin 2vmin;animation:slidel 1s .6s both}
+.credit2{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.04em;white-space:nowrap}
 .setpill{background:var(--gold);color:var(--bg);font-family:Anton,Impact,system-ui,sans-serif;font-size:16px;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:8px;white-space:nowrap}
 body.proj .setpill{font-size:3.6vmin;padding:.6vmin 2.4vmin;border-radius:1vmin}
 select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--gold);background:var(--bg);color:#fff;font:inherit;margin:4px 0 10px}
@@ -178,7 +180,7 @@ const A={
 function introHTML(){const g=C.groupPhoto,e=esc,sp=C.season.split(' '),
   rules=C.rules.map(r=>`<li>${e(r)}</li>`).join(''),
   teams=C.teams.map(t=>`<div class="tchip" style="--c:${t.color}"><b>${e(t.name)}</b><span>${t.owner&&t.owner!==t.name?e(t.owner):'Owner'}</span></div>`).join('');
-  return `<div class="bg"></div><div class="poster">${g?`<div class="pphoto"><img src="${e(g)}" alt="" onerror="this.remove()"></div>`:''}<div class="ptitle"><div class="pres3"><i></i>${e(C.presenter)} presents</div><div class="hrow"><div class="vpl3">${e(sp[0])}</div><div class="pr3"><div class="rib3">${e(sp.slice(1).join(' '))}</div><div class="lg3">${e(C.league)}</div></div></div></div><div class="pside"><div class="pr"><div class="rh">RULES</div><ol>${rules}</ol></div><div class="pt2">${teams}</div></div></div>`}
+  return `<div class="bg"></div><div class="poster">${g?`<div class="pphoto"><img src="${e(g)}" alt="" onerror="this.remove()"></div>`:''}<div class="ptitle"><div class="pres3"><i></i>${e(C.presenter)} presents</div><div class="hrow"><div class="vpl3">${e(sp[0])}</div><div class="pr3"><div class="rib3">${e(sp.slice(1).join(' '))}</div><div class="lg3">${e(C.league)}</div></div></div></div><div class="pside"><div class="pr"><div class="rh">RULES</div><ol>${rules}</ol></div><div class="pt2">${teams}</div></div><div class="credit">Organized by Adarsh Kasaragod</div></div>`}
 function finalHTML(){const fs='min(3vmin,'+(72/MAXP/1.6).toFixed(2)+'vmin)';
   return `<div class="gold" style="font-size:3vmin;font-weight:600">${esc(C.season)} · ${esc(C.league)} · Final teams</div><div class="pteams" style="flex:1;align-items:start">${C.teams.map((t,i)=>{const s=stats(i);let rows='';for(let k=0;k<MAXP;k++){const n=s.names[k];rows+=n?`<div class="fr"><span>${k+1}. ${esc(n[0])}</span><span class="gold">${n[3]?'★':(n[2]&&!n[1]?'free':n[1])}</span></div>`:`<div class="fr mut"><span>${k+1}. —</span></div>`}
   return `<div class="pt" style="--c:${t.color};font-size:${fs}"><div class="mut" style="font-size:.85em">Owner</div><div class="own">${esc(t.owner||'—')}</div>${t.name!==t.owner?`<b style="font-size:1.1em">${esc(t.name)}</b>`:''}${rows}<div class="fr" style="margin-top:.6em"><span class="mut">Points left</span><span class="gold">${s.left}</span></div></div>`}).join('')}</div>`}
@@ -196,7 +198,7 @@ function render(){
   if(PROJ&&S.view==='intro'){$('#app').innerHTML=introHTML();return}
   if(PROJ&&S.view==='final'){$('#app').innerHTML=finalHTML();return}
   if(PROJ){
-    $('#app').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="gold" style="font-size:3vmin;font-weight:600">${esc(C.title)}</span><span class="setpill">${esc(setLabel(S.idx))}</span></div>
+    $('#app').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="gold" style="font-size:3vmin;font-weight:600">${esc(C.title)}</span><span class="credit2">Organized by Adarsh Kasaragod</span><span class="setpill">${esc(setLabel(S.idx))}</span></div>
     <div class="pmain"><button class="btn arr" data-a="back" aria-label="Previous player">←</button>${photo(p)}
     <div>${info}${sd?`<div class="badge" style="background:var(--gold);color:var(--bg);font-size:4vmin;margin-top:2vmin">${sd.pre?(sd.star?'STAR PLAYER ·':'ASSIGNED ·'):'SOLD to'} ${esc(C.teams[sd.t].name)}</div>`:''}${un&&!sd?'<div class="mut" style="font-size:3.5vmin;margin-top:2vmin">Unsold</div>':''}</div>
     <button class="btn arr" data-a="next" aria-label="Next player">→</button></div>
@@ -207,7 +209,7 @@ function render(){
   const tb=C.teams.map((t,i)=>{const s=stats(i);return `<button class="tb${sel===i?' on':''}" style="--c:${t.color}" data-a="pick" data-t="${i}" ${s.count>=MAXP||posFull(i)?'disabled':''}><b>${esc(t.name)}</b><div class="mut" style="font-size:13px">Purse left <span class="gold">${s.left}</span></div><div class="mut" style="font-size:13px">Players ${s.count}/${MAXP}${posFull(i)?' · has '+P[S.idx].pos.toLowerCase():''}</div></button>`}).join('');
   const sq=C.teams.map((t,i)=>{const s=stats(i);return `<div class="box"><b>${esc(t.name)}</b> <span class="mut">· ${t.owner&&t.owner!==t.name?'Owner: '+esc(t.owner)+' · ':''}${s.left} points left · ${s.count}/${MAXP} players</span>${s.count<MINP?`<div class="mut" style="font-size:13px">Needs ${MINP-s.count} more</div>`:'<div class="gold" style="font-size:13px">Squad complete</div>'}${s.names.map(n=>`<div style="font-size:14px">${esc(n[0])} <span class="gold">${n[3]?'★':(n[2]&&!n[1]?'free':n[1])}</span></div>`).join('')}</div>`}).join('');
   $('#app').innerHTML=`<div id="top">
-  <div class="row" style="justify-content:space-between"><b class="gold" style="font-size:20px">${esc(C.title)}</b><span class="setpill">${esc(setLabel(S.idx))}</span></div>
+  <div class="row" style="justify-content:space-between"><b class="gold" style="font-size:20px">${esc(C.title)}</b><span class="credit2">Organized by Adarsh Kasaragod</span><span class="setpill">${esc(setLabel(S.idx))}</span></div>
   <div class="row" style="margin:14px 0;align-items:flex-start"><button class="btn arrl" style="margin-right:auto" data-a="back" aria-label="Previous player">\u2039</button><div style="width:clamp(140px,30%,260px);flex-shrink:0">${photo(p)}</div><div style="flex:0 1 440px;min-width:0">${info}</div><button class="btn arrl" style="margin-left:auto" data-a="next" aria-label="Next player">\u203a</button></div>
   ${sd?`<div class="box gold">${sd.pre?(sd.star?'Star player':'Assigned')+' \u00b7 joins '+esc(C.teams[sd.t].name)+(sd.price?' for '+sd.price+' points':' (free)'):'Sold to '+esc(C.teams[sd.t].name)+' for '+sd.price+' points'}</div>${sd.pre?'':'<button class="btn" data-a="undo">Undo</button>'}`
   :un?`<div class="box mut">Marked unsold</div><button class="btn" data-a="undo">Reopen bidding</button>`
