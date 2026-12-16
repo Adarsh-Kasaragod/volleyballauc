@@ -1,5 +1,5 @@
 window.CONFIG = {
-  presenter: "VFC · Vittla Friends Circle",
+  presenter: "Adarsh Kasaragod - VFC - Vittla Friends Circle",
   season: "VPL Season 1",
   league: "Vittla Premier League",
   title: "VPL Season 1",
