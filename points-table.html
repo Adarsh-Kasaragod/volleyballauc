@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPL Season 1 ? Points Table</title>
+<title>VPL Season 1 - Points Table</title>
 <style>
   :root{
     --bg:#07122f; --bg2:#0d1d4a; --card:#101f52; --line:#28407d;
@@ -96,9 +96,9 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Vittla Premier League ? VFC</div>
+  <div class="eyebrow">Vittla Premier League &middot; VFC</div>
   <h1>VPL SEASON 1</h1>
-  <p class="sub">Points Table ? Round Robin ? 1 set per match (25 points, win by 2) ? Top 2 go to Final</p>
+  <p class="sub">Points Table &middot; Round Robin &middot; 1 set per match (25 points, win by 2) &middot; Top 2 go to Final</p>
 
   <div class="card">
     <h2>Match Scores <span class="tag">enter scores</span></h2>
@@ -107,7 +107,7 @@
       <button class="btn gold" id="resetBtn" type="button">Reset all scores</button>
       <button class="btn" id="demoBtn" type="button">Fill example</button>
     </div>
-    <div class="note">Tip: enter the final set score for each team (e.g. 25?18). If deuce happens, enter the actual score (e.g. 26?24 / 28?26). The table updates automatically.</div>
+    <div class="note">Tip: enter the final set score for each team (e.g. 25-18). If deuce happens, enter the actual score (e.g. 26-24 / 28-26). The table updates automatically.</div>
   </div>
 
   <div class="card">
@@ -133,18 +133,18 @@
     </div>
     <div class="legend"><span><span class="swatch"></span>Top 2 qualify for the Final</span></div>
     <div class="note">
-      <b>Points:</b> Win = 2, Loss = 0. &nbsp; <b>PF/PA:</b> Points For / Against. &nbsp; <b>PD:</b> Point Difference (PF ? PA).
-      &nbsp; <b>NRR:</b> Net Run Rate = (PF / Matches Played) ? (PA / Matches Played). Higher is better.
-      <br>Sorting: Points ? NRR ? Point Difference ? Points For.
+      <b>Points:</b> Win = 2, Loss = 0. &nbsp; <b>PF/PA:</b> Points For / Against. &nbsp; <b>PD:</b> Point Difference (PF - PA).
+      &nbsp; <b>NRR:</b> Net Run Rate = (PF / Matches Played) - (PA / Matches Played). Higher is better.
+      <br>Sorting: Points, NRR, Point Difference, Points For.
     </div>
   </div>
 
   <div class="card">
-    <h2>Qualification Scenarios <span class="tag">what each team needs / ????? ??????? ??? ????</span></h2>
+    <h2>Qualification Scenarios <span class="tag">what each team needs / ಪ್ರತಿ ತಂಡಕ್ಕೆ ಏನು ಬೇಕು</span></h2>
     <div id="scenarios" class="note" style="margin-top:0;font-size:13px;line-height:1.9"></div>
   </div>
 
-  <div class="footer">VPL Season 1 ? Vittla Premier League ? Official Points Table</div>
+  <div class="footer">VPL Season 1 &middot; Vittla Premier League &middot; Official Points Table</div>
 </div>
 
 <script>
@@ -300,24 +300,24 @@ function renderScenarios(){
   const played = getPlayed(state);
   const unplayed = getUnplayed(state);
   if (played.length === 0) {
-    box.innerHTML = '<span style="color:#d7e3ff">Enter scores to see what each team needs.<br><span style="color:#9fb0da">????????? ??????? ? ????? ??????? ??? ???? ???? ?????????.</span></span>';
+    box.innerHTML = '<span style="color:#d7e3ff">Enter scores to see what each team needs.<br><span style="color:#9fb0da">ಅಂಕಗಳನ್ನು ನಮೂದಿಸಿ — ಪ್ರತಿ ತಂಡಕ್ಕೆ ಏನು ಬೇಕು ಎಂದು ತೋರಿಸುತ್ತದೆ.</span></span>';
     return;
   }
   if (unplayed.length === 0) {
     const ranked = calc(state);
-    box.innerHTML = `<b style="color:#7ef0c6">League complete. / ???? ??????.</b> Final / ?????: <b style="color:${ranked[0].color}">${esc(ranked[0].name)}</b> vs <b style="color:${ranked[1].color}">${esc(ranked[1].name)}</b>`;
+    box.innerHTML = `<b style="color:#7ef0c6">League complete. / ಲೀಗ್ ಮುಗಿದಿದೆ.</b> Final / ಫೈನಲ್: <b style="color:${ranked[0].color}">${esc(ranked[0].name)}</b> vs <b style="color:${ranked[1].color}">${esc(ranked[1].name)}</b>`;
     return;
   }
 
   const base = statsFromMatches(state, played);
   const baseRank = rankTeams(base);
 
-  let html = `<div style="margin-bottom:8px;color:#d7e3ff"><b>Now / ??:</b> ${baseRank.map((t,i)=>`<span style="color:${t.color};font-weight:700">${i+1}. ${esc(t.name)}</span> <span style="color:#9fb0da">(${t.pts}pts, NRR ${fmtNRR(t.nrr)})</span>`).join(' &nbsp; ')}</div>`;
+  let html = `<div style="margin-bottom:8px;color:#d7e3ff"><b>Now / ಈಗ:</b> ${baseRank.map((t,i)=>`<span style="color:${t.color};font-weight:700">${i+1}. ${esc(t.name)}</span> <span style="color:#9fb0da">(${t.pts}pts, NRR ${fmtNRR(t.nrr)})</span>`).join(' &nbsp; ')}</div>`;
 
   unplayed.forEach(m => {
     const A = team(m.a), B = team(m.b);
     html += `<div style="margin:8px 0;padding:10px 12px;background:rgba(7,14,40,.45);border:1px solid rgba(255,255,255,.08);border-radius:10px">`;
-    html += `<div style="font-weight:800;margin-bottom:8px;color:#fff">${esc(A.name)} <span style="color:#9fb0da">vs</span> ${esc(B.name)} <span style="color:#9fb0da;font-weight:600;font-size:12px">(remaining / ????)</span></div>`;
+    html += `<div style="font-weight:800;margin-bottom:8px;color:#fff">${esc(A.name)} <span style="color:#9fb0da">vs</span> ${esc(B.name)} <span style="color:#9fb0da;font-weight:600;font-size:12px">(remaining / ಬಾಕಿ)</span></div>`;
 
     [{W:A,L:B},{W:B,L:A}].forEach(side => {
       const W = side.W, L = side.L;
@@ -333,24 +333,31 @@ function renderScenarios(){
       const needVsOpp = minMarginToBeat(base, m, W.id, L.id);
 
       let top2en = '', top2kn = '';
-      if (mQual === null) { top2en = `<span style="color:#ffb0b8">Top 2: not possible in this match alone</span>`; top2kn = `<span style="color:#ffb0b8">???? 2: ? ????????? ????? ??????????</span>`; }
-      else if (mQual <= 2) { top2en = `<span style="color:#7ef0c6">Top 2: normal win is enough</span>`; top2kn = `<span style="color:#7ef0c6">???? 2: ??????? ?????? ????</span>`; }
-      else { top2en = `Top 2: <b style="color:#ffd86f">win by ${mQual}+ pts</b>`; top2kn = `???? 2: <b style="color:#ffd86f">${mQual}+ ????? ???????? ?????????</b>`; }
+      if (mQual === null) {
+        top2en = `<span style="color:#ffb0b8">Top 2: not possible in this match alone</span>`;
+        top2kn = `<span style="color:#ffb0b8">\u0C9F\u0CBE\u0CAA\u0CCD 2: \u0C88 \u0CAA\u0C82\u0CA6\u0CCD\u0CAF\u0CA6\u0CBF\u0C82\u0CA6 \u0CAE\u0CBE\u0CA4\u0CCD\u0CB0 \u0CB8\u0CBE\u0CA7\u0CCD\u0CAF\u0CB5\u0CBF\u0CB2\u0CCD\u0CB2</span>`;
+      } else if (mQual <= 2) {
+        top2en = `<span style="color:#7ef0c6">Top 2: normal win is enough</span>`;
+        top2kn = `<span style="color:#7ef0c6">\u0C9F\u0CBE\u0CAA\u0CCD 2: \u0CB8\u0CBE\u0CAE\u0CBE\u0CA8\u0CCD\u0CAF \u0C97\u0CC6\u0CB2\u0CC1\u0CB5\u0CC1 \u0CB8\u0CBE\u0C95\u0CC1</span>`;
+      } else {
+        top2en = `Top 2: <b style="color:#ffd86f">win by ${mQual}+ pts</b>`;
+        top2kn = `\u0C9F\u0CBE\u0CAA\u0CCD 2: <b style="color:#ffd86f">${mQual}+ \u0C85\u0C82\u0C95\u0C97\u0CB3 \u0C85\u0C82\u0CA4\u0CB0\u0CA6\u0CBF\u0C82\u0CA6 \u0C97\u0CC6\u0CB2\u0CCD\u0CB2\u0CAC\u0CC7\u0C95\u0CC1</b>`;
+      }
 
       let passEn = '', passKn = '';
       if (passRival && needPass > 2) {
         passEn = `Pass ${esc(passRival.name)}: <b style="color:#ffd86f">win by ${needPass}+ pts</b>`;
-        passKn = `${esc(passRival.name)} ????? ?????: <b style="color:#ffd86f">${needPass}+ ????? ????</b>`;
+        passKn = `${esc(passRival.name)} \u0C85\u0CA8\u0CCD\u0CA8\u0CC1 \u0CA6\u0CBE\u0C9F\u0CB2\u0CC1: <b style="color:#ffd86f">${needPass}+ \u0C85\u0C82\u0C95\u0C97\u0CB3 \u0C85\u0C82\u0CA4\u0CB0</b>`;
       } else if (needVsOpp !== null && needVsOpp > 2) {
         passEn = `Pass ${esc(L.name)}: <b style="color:#ffd86f">win by ${needVsOpp}+ pts</b>`;
-        passKn = `${esc(L.name)} ????? ?????: <b style="color:#ffd86f">${needVsOpp}+ ????? ????</b>`;
+        passKn = `${esc(L.name)} \u0C85\u0CA8\u0CCD\u0CA8\u0CC1 \u0CA6\u0CBE\u0C9F\u0CB2\u0CC1: <b style="color:#ffd86f">${needVsOpp}+ \u0C85\u0C82\u0C95\u0C97\u0CB3 \u0C85\u0C82\u0CA4\u0CB0</b>`;
       } else {
         passEn = `<span style="color:#b9c6ea">Normal win is enough to pass rivals</span>`;
-        passKn = `<span style="color:#b9c6ea">?????????????????? ????? ??????? ?????? ????</span>`;
+        passKn = `<span style="color:#b9c6ea">\u0CB8\u0CBE\u0CAE\u0CBE\u0CA8\u0CCD\u0CAF \u0C97\u0CC6\u0CB2\u0CC1\u0CB5\u0CC1 \u0CB8\u0CBE\u0C95\u0CC1</span>`;
       }
 
       html += `<div style="margin:7px 0;padding:8px 10px;border-left:3px solid ${W.color};background:rgba(255,255,255,.03);border-radius:6px">`;
-      html += `<div style="font-size:13px"><b style="color:${W.color}">If ${esc(W.name)} wins / ${esc(W.name)} ???????:</b></div>`;
+      html += `<div style="font-size:13px"><b style="color:${W.color}">If ${esc(W.name)} wins / ${esc(W.name)} ಗೆದ್ದರೆ:</b></div>`;
       html += `<div style="font-size:13px;margin-top:4px;color:#eef3ff">${top2en} <span style="color:#6f83b0">|</span> ${passEn}</div>`;
       html += `<div style="font-size:12px;margin-top:3px;color:#b9c6ea">${top2kn} <span style="color:#6f83b0">|</span> ${passKn}</div>`;
       html += `</div>`;
@@ -381,7 +388,7 @@ function renderMatches() {
     const played = na !== null && nb !== null && !Number.isNaN(na) && !Number.isNaN(nb) && na !== nb;
     const aWin = played && na > nb;
     const bWin = played && nb > na;
-    const res = played ? `${aWin ? A.name : B.name} won ${Math.max(na,nb)}?${Math.min(na,nb)}` : 'Not played';
+    const res = played ? `${aWin ? A.name : B.name} won ${Math.max(na,nb)}-${Math.min(na,nb)}` : 'Not played';
     return `
       <div class="match ${played ? 'live' : ''}">
         <div class="mhead"><span>Match ${i+1}</span><span class="mres">${esc(res)}</span></div>
@@ -422,7 +429,7 @@ function onScoreChange(e) {
   card.classList.toggle('live', played);
   const m = MATCHES.find(x => x.id === match);
   const A = team(m.a), B = team(m.b);
-  const res = played ? `${(sa>sb?A.name:B.name)} won ${Math.max(sa,sb)}?${Math.min(sa,sb)}` : 'Not played';
+  const res = played ? `${(sa>sb?A.name:B.name)} won ${Math.max(sa,sb)}-${Math.min(sa,sb)}` : 'Not played';
   card.querySelector('.mres').textContent = res;
   const names = card.querySelectorAll('.tname');
   names[0].classList.toggle('winner', played && sa > sb);
