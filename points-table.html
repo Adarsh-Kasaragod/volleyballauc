@@ -139,6 +139,11 @@
     </div>
   </div>
 
+  <div class="card">
+    <h2>Qualification Scenarios <span class="tag">what each team needs</span></h2>
+    <div id="scenarios" class="note" style="margin-top:0;font-size:13px;line-height:1.9"></div>
+  </div>
+
   <div class="footer">VPL Season 1 ? Vittla Premier League ? Official Points Table</div>
 </div>
 
@@ -206,6 +211,168 @@ function calc(state) {
 function fmtNRR(n) {
   const sign = n > 0 ? '+' : '';
   return sign + n.toFixed(3);
+}
+
+function getUnplayed(state) {
+  return MATCHES.filter(m => getScore(state, m.id, 'a') === null || getScore(state, m.id, 'b') === null || getScore(state, m.id, 'a') === getScore(state, m.id, 'b'));
+}
+function getPlayed(state) {
+  return MATCHES.filter(m => {
+    const sa = getScore(state, m.id, 'a'), sb = getScore(state, m.id, 'b');
+    return sa !== null && sb !== null && sa !== sb;
+  });
+}
+
+function statsFromMatches(state, matches) {
+  const stats = {};
+  TEAMS.forEach(t => { stats[t.id] = { id:t.id, name:t.name, color:t.color, p:0,w:0,l:0,pf:0,pa:0,pd:0,pts:0,nrr:0 }; });
+  matches.forEach(m => {
+    const sa = getScore(state, m.id, 'a');
+    const sb = getScore(state, m.id, 'b');
+    if (sa === null || sb === null || sa === sb) return;
+    const A = stats[m.a], B = stats[m.b];
+    A.p++; B.p++; A.pf += sa; A.pa += sb; B.pf += sb; B.pa += sa;
+    if (sa > sb) { A.w++; B.l++; A.pts += 2; } else { B.w++; A.l++; B.pts += 2; }
+  });
+  Object.values(stats).forEach(s => { s.pd = s.pf - s.pa; s.nrr = s.p ? (s.pf/s.p)-(s.pa/s.p) : 0; });
+  return stats;
+}
+
+function rankTeams(statsObj) {
+  return Object.values(statsObj).sort((x,y) => y.pts-x.pts || y.nrr-x.nrr || y.pd-x.pd || y.pf-x.pf || x.name.localeCompare(y.name));
+}
+
+function cmp(a,b){
+  if (a.pts !== b.pts) return a.pts - b.pts;
+  if (a.nrr !== b.nrr) return a.nrr - b.nrr;
+  if (a.pd !== b.pd) return a.pd - b.pd;
+  if (a.pf !== b.pf) return a.pf - b.pf;
+  return 0;
+}
+
+function cloneStats(statsObj){
+  const out = {};
+  Object.keys(statsObj).forEach(k => { out[k] = {...statsObj[k]}; });
+  return out;
+}
+
+function applyVirtualResult(statsObj, match, winnerId, margin){
+  const s = cloneStats(statsObj);
+  const aId = match.a, bId = match.b;
+  const A = s[aId], B = s[bId];
+  // margin is winner's point difference in that match (>=2)
+  const winScore = 25; // absolute doesn't matter for PD/NRR, but keep PF realistic
+  const loseScore = Math.max(0, 25 - margin);
+  const w = s[winnerId];
+  const l = s[winnerId === aId ? bId : aId];
+  w.p++; l.p++; w.w++; l.l++; w.pts += 2;
+  w.pf += winScore; w.pa += loseScore; l.pf += loseScore; l.pa += winScore;
+  [w,l].forEach(t => { t.pd = t.pf - t.pa; t.nrr = t.p ? (t.pf/t.p)-(t.pa/t.p) : 0; });
+  return s;
+}
+
+function minMarginToBeat(statsObj, match, winnerId, targetId){
+  // smallest margin (2..40) where winner finishes above target in ranking
+  for (let m=2; m<=60; m++){
+    const sim = applyVirtualResult(statsObj, match, winnerId, m);
+    const ranked = rankTeams(sim);
+    const wPos = ranked.findIndex(t=>t.id===winnerId);
+    const tPos = ranked.findIndex(t=>t.id===targetId);
+    if (wPos < tPos) return m;
+  }
+  return null;
+}
+
+function minMarginToQualify(statsObj, match, winnerId){
+  // smallest margin where winner ends in top 2
+  for (let m=2; m<=60; m++){
+    const sim = applyVirtualResult(statsObj, match, winnerId, m);
+    const ranked = rankTeams(sim);
+    const wPos = ranked.findIndex(t=>t.id===winnerId);
+    if (wPos < 2) return m;
+  }
+  return null;
+}
+
+function renderScenarios(){
+  const state = load();
+  const box = document.getElementById('scenarios');
+  const played = getPlayed(state);
+  const unplayed = getUnplayed(state);
+  if (played.length === 0) {
+    box.innerHTML = '<span style="color:#d7e3ff">Enter match scores to see qualification scenarios (what a team needs in the next match to qualify or go past another team).</span>';
+    return;
+  }
+  if (unplayed.length === 0) {
+    const ranked = calc(state);
+    box.innerHTML = `<span style="color:#7ef0c6"><b>League complete.</b></span> Final: <b style="color:${ranked[0].color}">${esc(ranked[0].name)}</b> vs <b style="color:${ranked[1].color}">${esc(ranked[1].name)}</b>.`;
+    return;
+  }
+
+  // Base stats from played matches only
+  const base = statsFromMatches(state, played);
+  const baseRank = rankTeams(base);
+
+  let html = '';
+
+  // show current standing snapshot
+  html += '<div style="margin-bottom:10px;color:#d7e3ff"><b>Current position (from played matches):</b> ';
+  html += baseRank.map((t,i)=>`<span style="color:${t.color};font-weight:700">${i+1}. ${esc(t.name)}</span> <span style="color:#9fb0da">(${t.pts} pts, NRR ${fmtNRR(t.nrr)}, PD ${t.pd>0?'+':''}${t.pd})</span>`).join(' &nbsp;|&nbsp; ');
+  html += '</div>';
+
+  if (unplayed.length > 2) {
+    html += '<div style="margin-bottom:10px;color:#ffdc8c">Many matches still remain. Scenarios below are shown per match (based on current played scores). Exact ?must win by X? margins become most accurate when only the final match(es) remain.</div>';
+  } else if (unplayed.length > 1) {
+    html += '<div style="margin-bottom:10px;color:#ffdc8c">Two matches remain. Each scenario below is calculated for that match using current scores (the other remaining match can still change the final table).</div>';
+  }
+
+  unplayed.forEach((m, idx) => {
+    const A = team(m.a), B = team(m.b);
+    const sA = base[A.id], sB = base[B.id];
+    html += `<div style="margin:10px 0;padding:12px 14px;background:rgba(7,14,40,.45);border:1px solid rgba(255,255,255,.08);border-radius:12px">`;
+    html += `<div style="font-weight:800;color:#fff;margin-bottom:6px">Match: <span style="color:${A.color}">${esc(A.name)}</span> vs <span style="color:${B.color}">${esc(B.name)}</span> <span style="color:#9fb0da;font-weight:600">(not played)</span></div>`;
+    html += `<div style="color:#b9c6ea;margin-bottom:8px">Now: ${esc(A.name)} ${sA.pts} pts, NRR ${fmtNRR(sA.nrr)} (PD ${sA.pd>0?'+':''}${sA.pd}) &nbsp;|&nbsp; ${esc(B.name)} ${sB.pts} pts, NRR ${fmtNRR(sB.nrr)} (PD ${sB.pd>0?'+':''}${sB.pd})</div>`;
+
+    // scenarios for A winning
+    const lines = [];
+    [ {winner:A, loser:B}, {winner:B, loser:A} ].forEach(side => {
+      const W = side.winner, L = side.loser;
+      const wStat = base[W.id], lStat = base[L.id];
+      // if W wins
+      const simWin = applyVirtualResult(base, m, W.id, 2); // min win margin
+      const winRank = rankTeams(simWin);
+      const wPos = winRank.findIndex(t=>t.id===W.id) + 1;
+      const lPos = winRank.findIndex(t=>t.id===L.id) + 1;
+
+      // direct comparison vs loser
+      const mBeatLoser = minMarginToBeat(base, m, W.id, L.id);
+      const mQual = minMarginToQualify(base, m, W.id);
+
+      let line = `<div style="margin:5px 0"><span style="color:${W.color};font-weight:800">${esc(W.name)}</span> wins: `;
+      const parts = [];
+      if (mBeatLoser === null) {
+        parts.push(`cannot go past ${esc(L.name)} on this match alone (needs other results).`);
+      } else if (mBeatLoser <= 2) {
+        parts.push(`goes past ${esc(L.name)} with a normal win (by 2+ pts).`);
+      } else {
+        parts.push(`must win by at least <b style="color:#ffd86f">${mBeatLoser} points</b> difference to go past ${esc(L.name)}.`);
+      }
+      if (mQual === null) {
+        parts.push(`<span style="color:#ffb0b8">cannot reach Top 2 from this match alone.</span>`);
+      } else if (mQual <= 2) {
+        parts.push(`<span style="color:#7ef0c6">a win is enough for Top 2 (by current scenario).</span>`);
+      } else {
+        parts.push(`needs <b style="color:#ffd86f">${mQual}+ point</b> win margin for Top 2 (current scenario).`);
+      }
+      line += parts.join(' ') + `</div>`;
+      lines.push(line);
+    });
+    html += lines.join('');
+    html += `<div style="margin-top:6px;color:#8fa2cf;font-size:12px">Note: ?Win by X points? means point difference (e.g. 25?20 = 5-point win). NRR changes by margin, not by the exact score.</div>`;
+    html += `</div>`;
+  });
+
+  box.innerHTML = html;
 }
 
 function renderMatches() {
@@ -294,6 +461,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   localStorage.removeItem(KEY);
   renderMatches();
   renderTable();
+  renderScenarios();
 });
 
 document.getElementById('demoBtn').addEventListener('click', () => {
@@ -304,10 +472,12 @@ document.getElementById('demoBtn').addEventListener('click', () => {
   save(demo);
   renderMatches();
   renderTable();
+  renderScenarios();
 });
 
 renderMatches();
 renderTable();
+renderScenarios();
 </script>
 </body>
 </html>
