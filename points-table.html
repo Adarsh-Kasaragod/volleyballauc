@@ -416,6 +416,7 @@ function onScoreChange(e) {
   state[match][side] = inp.value === '' ? '' : inp.value;
   save(state);
   renderTable();
+  renderScenarios();
   const card = inp.closest('.match');
   const inputs = card.querySelectorAll('input');
   const sa = inputs[0].value === '' ? null : Number(inputs[0].value);
