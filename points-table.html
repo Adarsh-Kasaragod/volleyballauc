@@ -140,7 +140,7 @@
   </div>
 
   <div class="card">
-    <h2>Qualification Scenarios <span class="tag">what each team needs</span></h2>
+    <h2>Qualification Scenarios <span class="tag">what each team needs / ????? ??????? ??? ????</span></h2>
     <div id="scenarios" class="note" style="margin-top:0;font-size:13px;line-height:1.9"></div>
   </div>
 
@@ -300,30 +300,29 @@ function renderScenarios(){
   const played = getPlayed(state);
   const unplayed = getUnplayed(state);
   if (played.length === 0) {
-    box.innerHTML = '<span style="color:#d7e3ff">Enter scores to see what each team needs.</span>';
+    box.innerHTML = '<span style="color:#d7e3ff">Enter scores to see what each team needs.<br><span style="color:#9fb0da">????????? ??????? ? ????? ??????? ??? ???? ???? ?????????.</span></span>';
     return;
   }
   if (unplayed.length === 0) {
     const ranked = calc(state);
-    box.innerHTML = `<b style="color:#7ef0c6">League complete.</b> Final: <b style="color:${ranked[0].color}">${esc(ranked[0].name)}</b> vs <b style="color:${ranked[1].color}">${esc(ranked[1].name)}</b>`;
+    box.innerHTML = `<b style="color:#7ef0c6">League complete. / ???? ??????.</b> Final / ?????: <b style="color:${ranked[0].color}">${esc(ranked[0].name)}</b> vs <b style="color:${ranked[1].color}">${esc(ranked[1].name)}</b>`;
     return;
   }
 
   const base = statsFromMatches(state, played);
   const baseRank = rankTeams(base);
 
-  let html = `<div style="margin-bottom:8px;color:#d7e3ff"><b>Now:</b> ${baseRank.map((t,i)=>`<span style="color:${t.color};font-weight:700">${i+1}. ${esc(t.name)}</span> <span style="color:#9fb0da">(${t.pts}pts, NRR ${fmtNRR(t.nrr)})</span>`).join(' &nbsp; ')}</div>`;
+  let html = `<div style="margin-bottom:8px;color:#d7e3ff"><b>Now / ??:</b> ${baseRank.map((t,i)=>`<span style="color:${t.color};font-weight:700">${i+1}. ${esc(t.name)}</span> <span style="color:#9fb0da">(${t.pts}pts, NRR ${fmtNRR(t.nrr)})</span>`).join(' &nbsp; ')}</div>`;
 
   unplayed.forEach(m => {
     const A = team(m.a), B = team(m.b);
     html += `<div style="margin:8px 0;padding:10px 12px;background:rgba(7,14,40,.45);border:1px solid rgba(255,255,255,.08);border-radius:10px">`;
-    html += `<div style="font-weight:800;margin-bottom:8px;color:#fff">${esc(A.name)} <span style="color:#9fb0da">vs</span> ${esc(B.name)} <span style="color:#9fb0da;font-weight:600;font-size:12px">(remaining)</span></div>`;
+    html += `<div style="font-weight:800;margin-bottom:8px;color:#fff">${esc(A.name)} <span style="color:#9fb0da">vs</span> ${esc(B.name)} <span style="color:#9fb0da;font-weight:600;font-size:12px">(remaining / ????)</span></div>`;
 
     [{W:A,L:B},{W:B,L:A}].forEach(side => {
       const W = side.W, L = side.L;
       const mQual = minMarginToQualify(base, m, W.id);
 
-      // find hardest rival to pass (gives the "win by X to pass team" message)
       let needPass = 2, passRival = null, impossible = [];
       TEAMS.forEach(t => {
         if (t.id === W.id) return;
@@ -331,36 +330,36 @@ function renderScenarios(){
         if (need === null) { impossible.push(t); return; }
         if (need > needPass) { needPass = need; passRival = t; }
       });
-      // also consider opponent specifically
       const needVsOpp = minMarginToBeat(base, m, W.id, L.id);
 
-      let top2txt = '';
-      if (mQual === null) top2txt = `<span style="color:#ffb0b8">Top 2: not possible in this match alone</span>`;
-      else if (mQual <= 2) top2txt = `<span style="color:#7ef0c6">Top 2: normal win is enough</span>`;
-      else top2txt = `Top 2: <b style="color:#ffd86f">win by ${mQual}+ pts</b>`;
+      let top2en = '', top2kn = '';
+      if (mQual === null) { top2en = `<span style="color:#ffb0b8">Top 2: not possible in this match alone</span>`; top2kn = `<span style="color:#ffb0b8">???? 2: ? ????????? ????? ??????????</span>`; }
+      else if (mQual <= 2) { top2en = `<span style="color:#7ef0c6">Top 2: normal win is enough</span>`; top2kn = `<span style="color:#7ef0c6">???? 2: ??????? ?????? ????</span>`; }
+      else { top2en = `Top 2: <b style="color:#ffd86f">win by ${mQual}+ pts</b>`; top2kn = `???? 2: <b style="color:#ffd86f">${mQual}+ ????? ???????? ?????????</b>`; }
 
-      let passTxt = '';
+      let passEn = '', passKn = '';
       if (passRival && needPass > 2) {
-        passTxt = `Pass ${esc(passRival.name)}: <b style="color:#ffd86f">win by ${needPass}+ pts</b>`;
+        passEn = `Pass ${esc(passRival.name)}: <b style="color:#ffd86f">win by ${needPass}+ pts</b>`;
+        passKn = `${esc(passRival.name)} ????? ?????: <b style="color:#ffd86f">${needPass}+ ????? ????</b>`;
       } else if (needVsOpp !== null && needVsOpp > 2) {
-        passTxt = `Pass ${esc(L.name)}: <b style="color:#ffd86f">win by ${needVsOpp}+ pts</b>`;
-      } else if (impossible.length > 0 && mQual !== null) {
-        // can qualify but can't pass some team by this match alone
-        passTxt = `<span style="color:#b9c6ea">Can pass key rivals with a win</span>`;
+        passEn = `Pass ${esc(L.name)}: <b style="color:#ffd86f">win by ${needVsOpp}+ pts</b>`;
+        passKn = `${esc(L.name)} ????? ?????: <b style="color:#ffd86f">${needVsOpp}+ ????? ????</b>`;
       } else {
-        passTxt = `<span style="color:#b9c6ea">Normal win passes rival teams</span>`;
+        passEn = `<span style="color:#b9c6ea">Normal win is enough to pass rivals</span>`;
+        passKn = `<span style="color:#b9c6ea">?????????????????? ????? ??????? ?????? ????</span>`;
       }
 
       html += `<div style="margin:7px 0;padding:8px 10px;border-left:3px solid ${W.color};background:rgba(255,255,255,.03);border-radius:6px">`;
-      html += `<div style="font-size:13px"><b style="color:${W.color}">If ${esc(W.name)} wins:</b></div>`;
-      html += `<div style="font-size:13px;margin-top:4px;color:#eef3ff">${top2txt} <span style="color:#6f83b0">&nbsp;|&nbsp;</span> ${passTxt}</div>`;
+      html += `<div style="font-size:13px"><b style="color:${W.color}">If ${esc(W.name)} wins / ${esc(W.name)} ???????:</b></div>`;
+      html += `<div style="font-size:13px;margin-top:4px;color:#eef3ff">${top2en} <span style="color:#6f83b0">|</span> ${passEn}</div>`;
+      html += `<div style="font-size:12px;margin-top:3px;color:#b9c6ea">${top2kn} <span style="color:#6f83b0">|</span> ${passKn}</div>`;
       html += `</div>`;
     });
 
     if (unplayed.length === 1) {
-      html += `<div style="margin-top:6px;color:#8fa2cf;font-size:12px">Final match scenario (exact).</div>`;
+      html += `<div style="margin-top:6px;color:#8fa2cf;font-size:12px">Final match scenario (exact). / ????? ?????? ????? (????).</div>`;
     } else {
-      html += `<div style="margin-top:6px;color:#8fa2cf;font-size:12px">Based on current scores. Other remaining matches can change this.</div>`;
+      html += `<div style="margin-top:6px;color:#8fa2cf;font-size:12px">Based on current scores. / ???? ????? ????? ????.</div>`;
     }
     html += `</div>`;
   });
