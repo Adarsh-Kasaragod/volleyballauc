@@ -164,7 +164,7 @@ const MATCHES = [
   { id:'m6', a:'nagaraj', b:'naveen'  }
 ];
 
-const KEY = 'vpl-season1-points-table-v1';
+const KEY = 'vpl-season1-points-table-v2';
 const team = id => TEAMS.find(t => t.id === id);
 
 function load() {
@@ -372,8 +372,10 @@ function renderMatches() {
   const root = document.getElementById('matches');
   root.innerHTML = MATCHES.map((m, i) => {
     const A = team(m.a), B = team(m.b);
-    const sa = state?.[m.id]?.a ?? '';
-    const sb = state?.[m.id]?.b ?? '';
+    const rawA = state?.[m.id]?.a ?? '';
+    const rawB = state?.[m.id]?.b ?? '';
+    const sa = (rawA === 0 || rawA === '0') ? '0' : (rawA === '' || rawA === null || rawA === undefined ? '' : String(rawA).replace(/[^0-9]/g,'').slice(0,2));
+    const sb = (rawB === 0 || rawB === '0') ? '0' : (rawB === '' || rawB === null || rawB === undefined ? '' : String(rawB).replace(/[^0-9]/g,'').slice(0,2));
     const na = sa === '' ? null : Number(sa);
     const nb = sb === '' ? null : Number(sb);
     const played = na !== null && nb !== null && !Number.isNaN(na) && !Number.isNaN(nb) && na !== nb;
@@ -385,11 +387,11 @@ function renderMatches() {
         <div class="mhead"><span>Match ${i+1}</span><span class="mres">${esc(res)}</span></div>
         <div class="row">
           <div class="tname ${aWin ? 'winner' : ''}"><span class="dot" style="background:${A.color}"></span><span>${esc(A.name)}</span></div>
-          <input type="text" min="0" max="99" maxlength="2" inputmode="numeric" pattern="[0-9]*" placeholder="" data-match="${m.id}" data-side="a" value="${sa === 0 ? 0 : (sa || '')}">
+          <input type="text" maxlength="2" inputmode="numeric" pattern="[0-9]*" placeholder="" data-match="${m.id}" data-side="a" value="${sa === '' ? '' : sa}">
         </div>
         <div class="row">
           <div class="tname ${bWin ? 'winner' : ''}"><span class="dot" style="background:${B.color}"></span><span>${esc(B.name)}</span></div>
-          <input type="text" min="0" max="99" maxlength="2" inputmode="numeric" pattern="[0-9]*" placeholder="" data-match="${m.id}" data-side="b" value="${sb === 0 ? 0 : (sb || '')}">
+          <input type="text" maxlength="2" inputmode="numeric" pattern="[0-9]*" placeholder="" data-match="${m.id}" data-side="b" value="${sb === '' ? '' : sb}">
         </div>
       </div>`;
   }).join('');
@@ -408,7 +410,7 @@ function onScoreChange(e) {
   const side = inp.dataset.side;
   const state = load();
   state[match] = state[match] || {a:'', b:''};
-  state[match][side] = v === '' ? '' : v;
+  state[match][side] = v === '' ? '' : String(Number(v));
   save(state);
   renderTable();
   renderScenarios();
