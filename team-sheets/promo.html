@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPL Season 1 Promo</title>
+<style>
+  :root{--gold:#f2c14e;--ink:#07122f;}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:#050b1f;font-family:Impact,"Arial Black","Segoe UI",sans-serif;overflow:hidden}
+  .stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(1000px 500px at 50% 0%, #2e64ee 0%, #0a1230 55%, #050b1f 100%)}
+  .frame{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.78vw);max-height:100vh;aspect-ratio:9/16;background:#08163d;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.6)}
+  .slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .8s ease, transform 1.2s ease}
+  .slide.active{opacity:1;transform:scale(1)}
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,28,.10) 0%,rgba(3,8,28,.05) 35%,rgba(3,8,28,.35) 72%,rgba(3,8,28,.78) 100%);pointer-events:none}
+  .caption{
+    position:absolute;left:5%;right:5%;bottom:6%;text-align:center;color:#fff;
+    transform:translateY(24px);opacity:0;transition:all .7s ease .25s;
+  }
+  .slide.active .caption{transform:translateY(0);opacity:1}
+  .eyebrow{font:700 2.1vw/1 "Segoe UI",sans-serif;letter-spacing:.35em;color:#ffe39a;text-transform:uppercase;margin-bottom:10px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .title{font-size:7.2vw;line-height:.95;color:var(--gold);text-shadow:3px 3px 0 #d74d86, 0 8px 28px rgba(0,0,0,.6);letter-spacing:.02em}
+  .sub{margin-top:10px;font:700 2.3vw/1.2 "Segoe UI",sans-serif;letter-spacing:.18em;color:#f6f7ff;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .topbar{
+    position:absolute;top:2.2%;left:0;right:0;text-align:center;z-index:5;
+    font:700 1.5vw/1 "Segoe UI",sans-serif;letter-spacing:.32em;color:#ffe39a;text-transform:uppercase;
+    text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:.95;
+  }
+  .progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12);z-index:6}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,#f2c14e,#ff8ab0);transition:width linear}
+  .controls{
+    position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:20;
+  }
+  button{
+    padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);
+    color:#fff;font:700 12px "Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(6px);
+  }
+  button:hover{background:rgba(255,255,255,.12)}
+  .hint{position:fixed;left:14px;bottom:14px;color:#aebce3;font:12px "Segoe UI",sans-serif;z-index:20}
+  @media (min-aspect-ratio: 9/16) {
+    .eyebrow{font-size:2.1vh}.title{font-size:7.2vh}.sub{font-size:2.3vh}.topbar{font-size:1.5vh}
+  }
+</style>
+</head>
+<body>
+  <div class="controls">
+    <button id="prev" type="button">Prev</button>
+    <button id="pause" type="button">Pause</button>
+    <button id="next" type="button">Next</button>
+    <button id="fs" type="button">Full screen</button>
+  </div>
+  <div class="hint">Auto-playing promo · use Full screen, then screen-record if you need a video</div>
+
+  <div class="stage">
+    <div class="frame" id="frame">
+      <div class="topbar">VFC · VITTLA PREMIER LEAGUE</div>
+
+      <div class="slide active" data-duration="3200">
+        <img src="team-sheets-cover.png" alt="Cover">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div class="eyebrow">Vittla Premier League</div>
+          <div class="title">VPL SEASON 1</div>
+          <div class="sub">Team Intro</div>
+        </div>
+      </div>
+
+      <div class="slide" data-duration="3200">
+        <img src="team-1-rahul-shenoy.png" alt="Team 1">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div class="eyebrow">Team 01</div>
+          <div class="title">RAHUL SHENOY</div>
+          <div class="sub">Official Team Sheet</div>
+        </div>
+      </div>
+
+      <div class="slide" data-duration="3200">
+        <img src="team-2-nagesh-basavanagudi.png" alt="Team 2">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div class="eyebrow">Team 02</div>
+          <div class="title">NAGESH BASAVANAGUDI</div>
+          <div class="sub">Official Team Sheet</div>
+        </div>
+      </div>
+
+      <div class="slide" data-duration="3200">
+        <img src="team-3-nagaraj.png" alt="Team 3">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div class="eyebrow">Team 03</div>
+          <div class="title">NAGARAJ</div>
+          <div class="sub">Official Team Sheet</div>
+        </div>
+      </div>
+
+      <div class="slide" data-duration="3200">
+        <img src="team-4-naveen-kumar.png" alt="Team 4">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div class="eyebrow">Team 04</div>
+          <div class="title">NAVEEN KUMAR</div>
+          <div class="sub">Official Team Sheet</div>
+        </div>
+      </div>
+
+      <div class="slide" data-duration="4200">
+        <img src="match-day.png" alt="Match Day">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div class="eyebrow">25 December 2026 · 2:00 PM</div>
+          <div class="title">MATCH DAY</div>
+          <div class="sub">Vittla PU College Ground</div>
+        </div>
+      </div>
+
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+  </div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const bar = document.getElementById('bar');
+let i = 0, timer = null, paused = false, remaining = 0, started = 0;
+
+function show(n){
+  slides[i].classList.remove('active');
+  i = (n + slides.length) % slides.length;
+  slides[i].classList.add('active');
+  run();
+}
+function run(){
+  clearTimeout(timer);
+  const dur = Number(slides[i].dataset.duration || 3200);
+  remaining = dur; started = Date.now();
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      bar.style.transition = 'width ' + dur + 'ms linear';
+      bar.style.width = '100%';
+    });
+  });
+  if(!paused) timer = setTimeout(() => show(i+1), dur);
+}
+function pauseToggle(){
+  paused = !paused;
+  document.getElementById('pause').textContent = paused ? 'Play' : 'Pause';
+  if(paused){
+    clearTimeout(timer);
+    const elapsed = Date.now() - started;
+    remaining = Math.max(0, remaining - elapsed);
+    const dur = Number(slides[i].dataset.duration || 3200);
+    const pct = ((dur - remaining) / dur) * 100;
+    bar.style.transition = 'none'; bar.style.width = pct + '%';
+  } else {
+    started = Date.now();
+    const dur = Number(slides[i].dataset.duration || 3200);
+    bar.style.transition = 'width ' + remaining + 'ms linear';
+    bar.style.width = '100%';
+    timer = setTimeout(() => show(i+1), remaining);
+  }
+}
+document.getElementById('next').onclick = () => show(i+1);
+document.getElementById('prev').onclick = () => show(i-1);
+document.getElementById('pause').onclick = pauseToggle;
+document.getElementById('fs').onclick = async () => {
+  if(!document.fullscreenElement) await document.documentElement.requestFullscreen().catch(()=>{});
+  else await document.exitFullscreen().catch(()=>{});
+};
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight') show(i+1);
+  if(e.key==='ArrowLeft') show(i-1);
+  if(e.key===' ') { e.preventDefault(); pauseToggle(); }
+});
+run();
+</script>
+</body>
+</html>
